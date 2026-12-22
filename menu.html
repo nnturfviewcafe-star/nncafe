@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>N&N Turf View Café — Menu</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --veg: #15803d;
+      --veg-bg: #dcfce7;
+      --nonveg: #b91c1c;
+      --nonveg-bg: #fee2e2;
+      --brand: #14532d;
+      --accent: #facc15;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(145deg, #14532d 0%, #166534 100%);
+      color: #fff;
+      padding: 28px 18px 24px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fef08a;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.65rem, 5vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+    }
+
+    .tagline {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      color: #dcfce7;
+      font-weight: 500;
+    }
+
+    .address {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 440px;
+      margin-inline: auto;
+    }
+
+    /* Sticky Controls */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 249, 245, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .controls-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-box:focus { border-color: var(--brand); }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .pill {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .pill.active[data-filter="all"] { background: var(--text); color: #fff; border-color: var(--text); }
+    .pill.active[data-filter="veg"] { background: var(--veg); color: #fff; border-color: var(--veg); }
+    .pill.active[data-filter="nonveg"] { background: var(--nonveg); color: #fff; border-color: var(--nonveg); }
+
+    /* Veg / Non-Veg Indian FSSAI-style indicator */
+    .mark {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #fff;
+    }
+    .mark::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+    .mark.veg { border: 1.5px solid var(--veg); }
+    .mark.veg::after { background: var(--veg); }
+    .mark.nonveg { border: 1.5px solid var(--nonveg); }
+    .mark.nonveg::after { background: var(--nonveg); }
+
+    /* Main Layout */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .section-group { margin-top: 22px; }
+
+    .group-banner {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-banner.veg {
+      background: var(--veg-bg);
+      color: var(--veg);
+      border-left: 5px solid var(--veg);
+    }
+
+    .group-banner.nonveg {
+      background: var(--nonveg-bg);
+      color: var(--nonveg);
+      border-left: 5px solid var(--nonveg);
+    }
+
+    .category-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .category-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      padding-bottom: 10px;
+      margin-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .veg-title { color: var(--veg); }
+    .nonveg-title { color: var(--nonveg); }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f5f5f4;
+    }
+    .menu-item:last-child { border-bottom: none; padding-bottom: 2px; }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .item-name {
+      font-weight: 500;
+      font-size: 0.96rem;
+    }
+
+    .item-price {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+      white-space: nowrap;
+      background: #f5f5f4;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      padding: 0 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--brand);
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">Freshly Prepared</div>
+    <h1>N&amp;N TURF VIEW CAFÉ</h1>
+    <p class="tagline">Chinese &amp; Quick Bites</p>
+    <p class="address">Road No 10, Green Lands, at One Turf Sports Arena, Manchirevula</p>
+  </header>
+
+  <div class="controls">
+    <div class="controls-inner">
+      <input type="search" id="searchInput" class="search-box" placeholder="Search dishes (e.g., Manchurian, Pasta, Sandwich...)" aria-label="Search menu items">
+      <div class="filter-row" role="group" aria-label="Dietary filter">
+        <button class="pill active" data-filter="all">All Items</button>
+        <button class="pill" data-filter="veg"><span class="mark veg"></span> Veg Only</button>
+        <button class="pill" data-filter="nonveg"><span class="mark nonveg"></span> Non-Veg Only</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="menuContainer"></main>
+  <div id="emptyState" class="empty-state">No matching dishes found. Try a different search term.</div>
+
+  <footer>
+    <p><strong>N&amp;N Turf View Café</strong> • Manchirevula</p>
+    <p style="margin-top:4px;">Call / Order: <a href="tel:+919705915000">+91 97059 15000</a></p>
+  </footer>
+
+  <script>
+    const MENU_DATA = [
+      {
+        type: "veg",
+        groupLabel: "Veg Menu",
+        categories: [
+          {
+            title: "Veg Soups",
+            items: [
+              { name: "Veg Corn Soup", price: 120 },
+              { name: "Veg Hot n Sour Soup", price: 140 },
+              { name: "Cream of Tomato Soup", price: 150 }
+            ]
+          },
+          {
+            title: "Veg Starters",
+            items: [
+              { name: "Veg Manchurian", price: 180 },
+              { name: "Gobi Manchurian", price: 180 },
+              { name: "Baby Corn Manchurian", price: 180 },
+              { name: "Gobi 65", price: 180 },
+              { name: "Paneer Manchurian", price: 200 },
+              { name: "Paneer 65", price: 210 },
+              { name: "Chilli Paneer", price: 220 }
+            ]
+          },
+          {
+            title: "Veg Pasta",
+            items: [
+              { name: "Penne Pasta White Sauce", price: 180 },
+              { name: "Peanut Sauce Pasta", price: 199 },
+              { name: "Spaghetti Pasta", price: 199 },
+              { name: "Barbeque Veg Pasta", price: 199 },
+              { name: "Pink Pasta", price: 200 }
+            ]
+          },
+          {
+            title: "Veg Sandwiches",
+            items: [
+              { name: "Veg Cheese Sandwich", price: 130 },
+              { name: "Veg Cocktail Sandwich", price: 140 },
+              { name: "Coleslaw Sandwich", price: 140 },
+              { name: "Veg Club Sandwich", price: 160 }
+            ]
+          },
+          {
+            title: "Veg Fried Rice & Noodles",
+            items: [
+              { name: "Veg Fried Rice", price: 180 },
+              { name: "Veg Schezwan Fried Rice", price: 220 },
+              { name: "Veg Noodles", price: 180 },
+              { name: "Veg Schezwan Noodles", price: 220 }
+            ]
+          },
+          {
+            title: "Veg Snacks & Quick Bites",
+            items: [
+              { name: "French Fries", price: 69 },
+              { name: "Veg Nuggets", price: 89 },
+              { name: "Cheese Balls", price: 99 },
+              { name: "Veg Spring Rolls", price: 99 }
+            ]
+          }
+        ]
+      },
+      {
+        type: "nonveg",
+        groupLabel: "Non-Veg Menu",
+        categories: [
+          {
+            title: "Non-Veg Soups",
+            items: [
+              { name: "Chicken Corn Soup", price: 150 },
+              { name: "Chicken Manchow Soup", price: 150 },
+              { name: "Chicken Hot n Sour Soup", price: 160 }
+            ]
+          },
+          {
+            title: "Chicken Starters",
+            items: [
+              { name: "Chicken Lollipop", price: 200 },
+              { name: "Chicken Mayo", price: 200 },
+              { name: "Chicken 65", price: 210 },
+              { name: "Chicken Majestic", price: 230 },
+              { name: "Chilli Chicken", price: 230 },
+              { name: "Schezwan Chicken", price: 250 },
+              { name: "Fish Fingers", price: 299 },
+              { name: "Dragon Chicken", price: 299 }
+            ]
+          },
+          {
+            title: "Non-Veg Pasta",
+            items: [
+              { name: "Barbeque Chicken Pasta", price: 210 },
+              { name: "Chicken Red Sauce Pasta", price: 220 },
+              { name: "Chicken Spaghetti Pasta", price: 220 },
+              { name: "Chicken White Sauce Pasta", price: 230 }
+            ]
+          },
+          {
+            title: "Non-Veg Sandwiches",
+            items: [
+              { name: "Chicken Sandwich", price: 180 },
+              { name: "Chicken Cheese Sandwich", price: 199 },
+              { name: "Chicken Club Sandwich", price: 220 },
+              { name: "Chicken Hawaiian Sandwich", price: 220 }
+            ]
+          },
+          {
+            title: "Non-Veg Fried Rice & Noodles",
+            items: [
+              { name: "Egg Fried Rice", price: 180 },
+              { name: "Chicken Fried Rice", price: 200 },
+              { name: "Egg Schezwan Fried Rice", price: 220 },
+              { name: "Chicken Schezwan Fried Rice", price: 240 },
+              { name: "Egg Noodles", price: 180 },
+              { name: "Chicken Noodles", price: 200 },
+              { name: "Egg Schezwan Noodles", price: 220 },
+              { name: "Chicken Schezwan Noodles", price: 240 }
+            ]
+          },
+          {
+            title: "Non-Veg Snacks",
+            items: [
+              { name: "Chicken Nuggets", price: 99 }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    const container = document.getElementById("menuContainer");
+    const emptyState = document.getElementById("emptyState");
+
+    function renderMenu() {
+      container.innerHTML = "";
+      let totalVisibleItems = 0;
+
+      MENU_DATA.forEach(group => {
+        if (activeFilter !== "all" && group.type !== activeFilter) return;
+
+        const groupWrapper = document.createElement("section");
+        groupWrapper.className = "section-group";
+
+        let groupHasItems = false;
+
+        group.categories.forEach(cat => {
+          const filteredItems = cat.items.filter(item =>
+            item.name.toLowerCase().includes(searchQuery) ||
+            cat.title.toLowerCase().includes(searchQuery)
+          );
+
+          if (filteredItems.length === 0) return;
+
+          if (!groupHasItems) {
+            const banner = document.createElement("div");
+            banner.className = `group-banner ${group.type}`;
+            banner.innerHTML = `<span class="mark ${group.type}"></span> ${group.groupLabel}`;
+            groupWrapper.appendChild(banner);
+            groupHasItems = true;
+          }
+
+          const card = document.createElement("div");
+          card.className = "category-card";
+
+          const title = document.createElement("h2");
+          title.className = `category-title ${group.type}-title`;
+          title.textContent = cat.title;
+          card.appendChild(title);
+
+          filteredItems.forEach(item => {
+            totalVisibleItems++;
+            const row = document.createElement("div");
+            row.className = "menu-item";
+            row.innerHTML = `
+              <div class="item-left">
+                <span class="mark ${group.type}" aria-label="${group.type === 'veg' ? 'Vegetarian' : 'Non-vegetarian'}"></span>
+                <span class="item-name">${item.name}</span>
+              </div>
+              <span class="item-price">₹${item.price}</span>
+            `;
+            card.appendChild(row);
+          });
+
+          groupWrapper.appendChild(card);
+        });
+
+        if (groupHasItems) {
+          container.appendChild(groupWrapper);
+        }
+      });
+
+      emptyState.style.display = totalVisibleItems === 0 ? "block" : "none";
+    }
+
+    document.querySelectorAll(".pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderMenu();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderMenu();
+    });
+
+    renderMenu();
+  </script>
+</body>
+</html>
