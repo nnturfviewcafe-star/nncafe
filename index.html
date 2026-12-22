@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>N&N Turf View Café — Menu</title>
+  <title>N&N Turf View Café — Menu &amp; Order</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -18,8 +18,11 @@
       --veg-bg: #dcfce7;
       --nonveg: #b91c1c;
       --nonveg-bg: #fee2e2;
+      --bev: #92400e;
+      --bev-bg: #fef3c7;
       --brand: #14532d;
       --accent: #facc15;
+      --whatsapp: #16a34a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,48 +32,60 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding-bottom: 48px;
+      padding-bottom: 100px;
     }
 
     /* Header */
     header {
       background: linear-gradient(145deg, #14532d 0%, #166534 100%);
       color: #fff;
-      padding: 28px 18px 24px;
+      padding: 24px 18px 20px;
       text-align: center;
       border-bottom: 4px solid var(--accent);
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
     }
 
     .badge {
       display: inline-block;
       background: rgba(255, 255, 255, 0.14);
       color: #fef08a;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+    }
+
+    .table-badge {
+      background: var(--accent);
+      color: #1c1917;
+      font-weight: 800;
     }
 
     h1 {
       font-family: 'Outfit', sans-serif;
-      font-size: clamp(1.65rem, 5vw, 2.25rem);
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
       font-weight: 800;
-      letter-spacing: 0.01em;
       line-height: 1.15;
     }
 
     .tagline {
-      margin-top: 6px;
-      font-size: 0.95rem;
+      margin-top: 5px;
+      font-size: 0.94rem;
       color: #dcfce7;
       font-weight: 500;
     }
 
     .address {
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 0.8rem;
       color: rgba(255, 255, 255, 0.85);
       max-width: 440px;
@@ -82,7 +97,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(250, 249, 245, 0.95);
+      background: rgba(250, 249, 245, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
@@ -106,7 +121,6 @@
       font-size: 0.95rem;
       color: var(--text);
       outline: none;
-      transition: border-color 0.15s;
     }
 
     .search-box:focus { border-color: var(--brand); }
@@ -124,7 +138,7 @@
       background: #fff;
       color: var(--text);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       padding: 7px 14px;
       border-radius: 999px;
@@ -133,14 +147,13 @@
       align-items: center;
       gap: 6px;
       white-space: nowrap;
-      transition: all 0.15s ease;
     }
 
     .pill.active[data-filter="all"] { background: var(--text); color: #fff; border-color: var(--text); }
     .pill.active[data-filter="veg"] { background: var(--veg); color: #fff; border-color: var(--veg); }
     .pill.active[data-filter="nonveg"] { background: var(--nonveg); color: #fff; border-color: var(--nonveg); }
+    .pill.active[data-filter="beverages"] { background: var(--bev); color: #fff; border-color: var(--bev); }
 
-    /* Veg / Non-Veg Indian FSSAI-style indicator */
     .mark {
       width: 14px;
       height: 14px;
@@ -157,23 +170,23 @@
       height: 7px;
       border-radius: 50%;
     }
-    .mark.veg { border: 1.5px solid var(--veg); }
-    .mark.veg::after { background: var(--veg); }
+    .mark.veg, .mark.beverages { border: 1.5px solid var(--veg); }
+    .mark.veg::after, .mark.beverages::after { background: var(--veg); }
     .mark.nonveg { border: 1.5px solid var(--nonveg); }
     .mark.nonveg::after { background: var(--nonveg); }
 
-    /* Main Layout */
+    /* Menu Container */
     main {
       max-width: 760px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    .section-group { margin-top: 22px; }
+    .section-group { margin-top: 20px; }
 
     .group-banner {
       font-family: 'Outfit', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -197,6 +210,12 @@
       border-left: 5px solid var(--nonveg);
     }
 
+    .group-banner.beverages {
+      background: var(--bev-bg);
+      color: var(--bev);
+      border-left: 5px solid var(--bev);
+    }
+
     .category-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -208,7 +227,7 @@
 
     .category-title {
       font-family: 'Outfit', sans-serif;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.02em;
@@ -219,36 +238,249 @@
 
     .veg-title { color: var(--veg); }
     .nonveg-title { color: var(--nonveg); }
+    .beverages-title { color: var(--bev); }
 
     .menu-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 10px 0;
+      gap: 10px;
+      padding: 11px 0;
       border-bottom: 1px solid #f5f5f4;
     }
     .menu-item:last-child { border-bottom: none; padding-bottom: 2px; }
 
-    .item-left {
+    .item-info {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
+      flex: 1;
     }
 
+    .item-info .mark { margin-top: 3px; }
+
     .item-name {
-      font-weight: 500;
-      font-size: 0.96rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: block;
     }
 
     .item-price {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Add to Cart Controls */
+    .add-btn {
+      background: #fff;
+      color: var(--brand);
+      border: 1.5px solid var(--brand);
+      font-family: inherit;
+      font-size: 0.85rem;
       font-weight: 700;
-      font-size: 0.96rem;
-      color: var(--text);
-      white-space: nowrap;
-      background: #f5f5f4;
-      padding: 3px 10px;
+      padding: 6px 14px;
       border-radius: 8px;
+      cursor: pointer;
+      min-width: 82px;
+      transition: all 0.12s ease;
+    }
+    .add-btn:active { transform: scale(0.96); }
+    .add-btn:disabled {
+      background: #f5f5f4;
+      color: #a8a29e;
+      border-color: #d6d3d1;
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--brand);
+      color: #fff;
+      border-radius: 8px;
+      min-width: 82px;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .qty-count {
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0 2px;
+    }
+
+    /* Floating Bottom Cart Bar */
+    .cart-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(130%);
+      width: calc(100% - 28px);
+      max-width: 728px;
+      background: var(--brand);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 25px rgba(20, 83, 45, 0.35);
+      z-index: 40;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .cart-bar.visible { transform: translateX(-50%) translateY(0); }
+
+    .cart-bar-left { display: flex; flex-direction: column; }
+    .cart-bar-count { font-size: 0.78rem; color: #bbf7d0; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .cart-bar-total { font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 800; }
+
+    .cart-bar-action {
+      background: var(--accent);
+      color: #1c1917;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    /* Cart Drawer Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      border-radius: 22px 22px 0 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .modal-header h3 { font-family: 'Outfit', sans-serif; font-size: 1.25rem; }
+
+    .close-btn {
+      background: #f5f5f4;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .cart-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 32vh;
+      overflow-y: auto;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f5f5f4;
+    }
+
+    .cart-row-name { font-weight: 600; font-size: 0.94rem; }
+    .cart-row-sub { font-size: 0.82rem; color: var(--muted); }
+
+    .quick-spots {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .spot-chip {
+      background: #f5f5f4;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .spot-chip:hover { background: var(--veg-bg); border-color: var(--veg); }
+
+    .order-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .bill-summary {
+      background: #faf9f5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .clear-cart-link {
+      background: none;
+      border: none;
+      color: var(--nonveg);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      align-self: center;
     }
 
     .empty-state {
@@ -260,49 +492,141 @@
 
     footer {
       text-align: center;
-      margin-top: 28px;
+      margin-top: 24px;
       padding: 0 16px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
-    }
-
-    footer a {
-      color: var(--brand);
-      font-weight: 600;
-      text-decoration: none;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="badge">Freshly Prepared</div>
+    <div class="badge-row">
+      <span class="badge">Scan • Select • Order</span>
+      <span id="tableBadge" class="badge table-badge" style="display:none;"></span>
+    </div>
     <h1>N&amp;N TURF VIEW CAFÉ</h1>
-    <p class="tagline">Chinese &amp; Quick Bites</p>
+    <p class="tagline">Chinese • Quick Bites • Seafood • Juices</p>
     <p class="address">Road No 10, Green Lands, at One Turf Sports Arena, Manchirevula</p>
   </header>
 
   <div class="controls">
     <div class="controls-inner">
-      <input type="search" id="searchInput" class="search-box" placeholder="Search dishes (e.g., Manchurian, Pasta, Sandwich...)" aria-label="Search menu items">
-      <div class="filter-row" role="group" aria-label="Dietary filter">
+      <input type="search" id="searchInput" class="search-box" placeholder="Search juices, Manchurian, pasta, fries, seafood..." aria-label="Search menu items">
+      <div class="filter-row" role="group" aria-label="Category filter">
         <button class="pill active" data-filter="all">All Items</button>
-        <button class="pill" data-filter="veg"><span class="mark veg"></span> Veg Only</button>
-        <button class="pill" data-filter="nonveg"><span class="mark nonveg"></span> Non-Veg Only</button>
+        <button class="pill" data-filter="beverages">☕ Juices &amp; Shakes</button>
+        <button class="pill" data-filter="veg"><span class="mark veg"></span> Veg</button>
+        <button class="pill" data-filter="nonveg"><span class="mark nonveg"></span> Non-Veg</button>
       </div>
     </div>
   </div>
 
   <main id="menuContainer"></main>
-  <div id="emptyState" class="empty-state">No matching dishes found. Try a different search term.</div>
+  <div id="emptyState" class="empty-state">No matching items found. Try a different search term.</div>
 
   <footer>
     <p><strong>N&amp;N Turf View Café</strong> • Manchirevula</p>
-    <p style="margin-top:4px;">Call / Order: <a href="tel:+919705915000">+91 97059 15000</a></p>
+    <p style="margin-top:4px;">Phone / WhatsApp: +91 97059 15000</p>
   </footer>
 
+  <!-- Floating Cart Bar -->
+  <div id="cartBar" class="cart-bar" role="button" tabindex="0">
+    <div class="cart-bar-left">
+      <span id="cartBarCount" class="cart-bar-count">0 Items</span>
+      <span id="cartBarTotal" class="cart-bar-total">₹0</span>
+    </div>
+    <div class="cart-bar-action">View Cart &amp; Order →</div>
+  </div>
+
+  <!-- Cart Drawer Modal -->
+  <div id="cartModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>Your Order</h3>
+        <button id="closeModalBtn" class="close-btn" aria-label="Close cart">✕</button>
+      </div>
+
+      <div id="cartItemsList" class="cart-items-list"></div>
+
+      <div class="quick-spots" aria-label="Quick table selection">
+        <button type="button" class="spot-chip" onclick="setSpot('Table 1')">Table 1</button>
+        <button type="button" class="spot-chip" onclick="setSpot('Table 2')">Table 2</button>
+        <button type="button" class="spot-chip" onclick="setSpot('Table 3')">Table 3</button>
+        <button type="button" class="spot-chip" onclick="setSpot('Table 4')">Table 4</button>
+        <button type="button" class="spot-chip" onclick="setSpot('Turf Court')">Turf Court</button>
+      </div>
+
+      <input type="text" id="tableInput" class="order-input" placeholder="Table No. / Turf Court / Your Name">
+      <input type="text" id="noteInput" class="order-input" placeholder="Instructions (optional, e.g., Less sugar, Extra spicy)">
+
+      <div class="bill-summary">
+        <span>Total Amount</span>
+        <span id="modalTotal">₹0</span>
+      </div>
+
+      <button id="whatsappOrderBtn" class="whatsapp-btn">Send Order on WhatsApp</button>
+      <button id="clearCartBtn" class="clear-cart-link">Clear Cart</button>
+    </div>
+  </div>
+
   <script>
+    const CAFE_WHATSAPP = "919705915000";
+
     const MENU_DATA = [
+      {
+        type: "beverages",
+        groupLabel: "Juices & Milkshakes",
+        categories: [
+          {
+            title: "Hot Coffee & Tea",
+            hidden: true,
+            items: [
+              { id: "b1", name: "Irani / Dum Chai", price: 30 },
+              { id: "b2", name: "Ginger / Masala Tea", price: 40 },
+              { id: "b3", name: "Lemon Tea", price: 40 },
+              { id: "b4", name: "Hot Black Coffee (Americano)", price: 80 },
+              { id: "b5", name: "Hot Cappuccino", price: 110 },
+              { id: "b6", name: "Café Latte", price: 120 },
+              { id: "b7", name: "Hot Mocha", price: 130 },
+              { id: "b8", name: "Hot Chocolate", price: 130 }
+            ]
+          },
+          {
+            title: "Cold Coffee & Refreshers",
+            hidden: true,
+            items: [
+              { id: "b9", name: "Fresh Lime Soda (Sweet / Salt)", price: 70 },
+              { id: "b10", name: "Peach / Lemon Iced Tea", price: 90 },
+              { id: "b11", name: "Virgin Mojito", price: 110 },
+              { id: "b12", name: "Iced Americano", price: 110 },
+              { id: "b13", name: "Classic Cold Coffee", price: 130 },
+              { id: "b14", name: "Iced Latte", price: 140 },
+              { id: "b15", name: "Chocolate Cold Coffee", price: 150 },
+              { id: "b16", name: "Oreo / KitKat Milkshake", price: 160 }
+            ]
+          },
+          {
+            title: "Fresh Juices",
+            items: [
+              { id: "j1", name: "Fresh Orange Juice", price: 80 },
+              { id: "j2", name: "Pomegranate Juice", price: 110 },
+              { id: "j3", name: "ABC Juice", price: 80 },
+              { id: "j4", name: "Apple Juice", price: 90 },
+              { id: "j5", name: "Banana Juice", price: 60 },
+              { id: "j6", name: "Watermelon Juice", price: 60 }
+            ]
+          },
+          {
+            title: "Milkshakes",
+            items: [
+              { id: "j7", name: "Apple Milkshake", price: 110 },
+              { id: "j8", name: "Banana Milkshake", price: 80 }
+            ]
+          }
+        ]
+      },
       {
         type: "veg",
         groupLabel: "Veg Menu",
@@ -310,58 +634,58 @@
           {
             title: "Veg Soups",
             items: [
-              { name: "Veg Corn Soup", price: 120 },
-              { name: "Veg Hot n Sour Soup", price: 140 },
-              { name: "Cream of Tomato Soup", price: 150 }
+              { id: "v1", name: "Veg Corn Soup", price: 120 },
+              { id: "v2", name: "Veg Hot n Sour Soup", price: 140 },
+              { id: "v3", name: "Cream of Tomato Soup", price: 150 }
             ]
           },
           {
             title: "Veg Starters",
             items: [
-              { name: "Veg Manchurian", price: 180 },
-              { name: "Gobi Manchurian", price: 180 },
-              { name: "Baby Corn Manchurian", price: 180 },
-              { name: "Gobi 65", price: 180 },
-              { name: "Paneer Manchurian", price: 200 },
-              { name: "Paneer 65", price: 210 },
-              { name: "Chilli Paneer", price: 220 }
+              { id: "v4", name: "Veg Manchurian", price: 180 },
+              { id: "v5", name: "Gobi Manchurian", price: 180 },
+              { id: "v6", name: "Baby Corn Manchurian", price: 180 },
+              { id: "v7", name: "Gobi 65", price: 180 },
+              { id: "v8", name: "Paneer Manchurian", price: 200 },
+              { id: "v9", name: "Paneer 65", price: 210 },
+              { id: "v10", name: "Chilli Paneer", price: 220 }
             ]
           },
           {
             title: "Veg Pasta",
             items: [
-              { name: "Penne Pasta White Sauce", price: 180 },
-              { name: "Peanut Sauce Pasta", price: 199 },
-              { name: "Spaghetti Pasta", price: 199 },
-              { name: "Barbeque Veg Pasta", price: 199 },
-              { name: "Pink Pasta", price: 200 }
+              { id: "v11", name: "Penne Pasta White Sauce", price: 180 },
+              { id: "v12", name: "Peanut Sauce Pasta", price: 199 },
+              { id: "v13", name: "Spaghetti Pasta", price: 199 },
+              { id: "v14", name: "Barbeque Veg Pasta", price: 199 },
+              { id: "v15", name: "Pink Pasta", price: 200 }
             ]
           },
           {
             title: "Veg Sandwiches",
             items: [
-              { name: "Veg Cheese Sandwich", price: 130 },
-              { name: "Veg Cocktail Sandwich", price: 140 },
-              { name: "Coleslaw Sandwich", price: 140 },
-              { name: "Veg Club Sandwich", price: 160 }
+              { id: "v16", name: "Veg Cheese Sandwich", price: 130 },
+              { id: "v17", name: "Veg Cocktail Sandwich", price: 140 },
+              { id: "v18", name: "Coleslaw Sandwich", price: 140 },
+              { id: "v19", name: "Veg Club Sandwich", price: 160 }
             ]
           },
           {
             title: "Veg Fried Rice & Noodles",
             items: [
-              { name: "Veg Fried Rice", price: 180 },
-              { name: "Veg Schezwan Fried Rice", price: 220 },
-              { name: "Veg Noodles", price: 180 },
-              { name: "Veg Schezwan Noodles", price: 220 }
+              { id: "v20", name: "Veg Fried Rice", price: 180 },
+              { id: "v21", name: "Veg Schezwan Fried Rice", price: 220 },
+              { id: "v22", name: "Veg Noodles", price: 180 },
+              { id: "v23", name: "Veg Schezwan Noodles", price: 220 }
             ]
           },
           {
             title: "Veg Snacks & Quick Bites",
             items: [
-              { name: "French Fries", price: 69 },
-              { name: "Veg Nuggets", price: 89 },
-              { name: "Cheese Balls", price: 99 },
-              { name: "Veg Spring Rolls", price: 99 }
+              { id: "v24", name: "French Fries", price: 69 },
+              { id: "v25", name: "Veg Nuggets", price: 89 },
+              { id: "v26", name: "Cheese Balls", price: 99 },
+              { id: "v27", name: "Veg Spring Rolls", price: 99 }
             ]
           }
         ]
@@ -373,70 +697,109 @@
           {
             title: "Non-Veg Soups",
             items: [
-              { name: "Chicken Corn Soup", price: 150 },
-              { name: "Chicken Manchow Soup", price: 150 },
-              { name: "Chicken Hot n Sour Soup", price: 160 }
+              { id: "n1", name: "Chicken Corn Soup", price: 150 },
+              { id: "n2", name: "Chicken Manchow Soup", price: 150 },
+              { id: "n3", name: "Chicken Hot n Sour Soup", price: 160 }
             ]
           },
           {
             title: "Chicken Starters",
             items: [
-              { name: "Chicken Lollipop", price: 200 },
-              { name: "Chicken Mayo", price: 200 },
-              { name: "Chicken 65", price: 210 },
-              { name: "Chicken Majestic", price: 230 },
-              { name: "Chilli Chicken", price: 230 },
-              { name: "Schezwan Chicken", price: 250 },
-              { name: "Fish Fingers", price: 299 },
-              { name: "Dragon Chicken", price: 299 }
+              { id: "n4", name: "Chicken Lollipop", price: 200 },
+              { id: "n5", name: "Chicken Mayo", price: 200 },
+              { id: "n6", name: "Chicken 65", price: 210 },
+              { id: "n7", name: "Chicken Majestic", price: 230 },
+              { id: "n8", name: "Chilli Chicken", price: 230 },
+              { id: "n9", name: "Schezwan Chicken", price: 250 },
+              { id: "n10", name: "Dragon Chicken", price: 299 }
+            ]
+          },
+          {
+            title: "Seafood",
+            items: [
+              { id: "s1", name: "Fish Fingers", price: 300 },
+              { id: "s2", name: "Chilli Prawns", price: 300 },
+              { id: "s3", name: "Golden Prawns", price: 300 }
             ]
           },
           {
             title: "Non-Veg Pasta",
             items: [
-              { name: "Barbeque Chicken Pasta", price: 210 },
-              { name: "Chicken Red Sauce Pasta", price: 220 },
-              { name: "Chicken Spaghetti Pasta", price: 220 },
-              { name: "Chicken White Sauce Pasta", price: 230 }
+              { id: "n12", name: "Barbeque Chicken Pasta", price: 210 },
+              { id: "n13", name: "Chicken Red Sauce Pasta", price: 220 },
+              { id: "n14", name: "Chicken Spaghetti Pasta", price: 220 },
+              { id: "n15", name: "Chicken White Sauce Pasta", price: 230 }
             ]
           },
           {
             title: "Non-Veg Sandwiches",
             items: [
-              { name: "Chicken Sandwich", price: 180 },
-              { name: "Chicken Cheese Sandwich", price: 199 },
-              { name: "Chicken Club Sandwich", price: 220 },
-              { name: "Chicken Hawaiian Sandwich", price: 220 }
+              { id: "n16", name: "Chicken Sandwich", price: 180 },
+              { id: "n17", name: "Chicken Cheese Sandwich", price: 199 },
+              { id: "n18", name: "Chicken Club Sandwich", price: 220 },
+              { id: "n19", name: "Chicken Hawaiian Sandwich", price: 220 }
             ]
           },
           {
             title: "Non-Veg Fried Rice & Noodles",
             items: [
-              { name: "Egg Fried Rice", price: 180 },
-              { name: "Chicken Fried Rice", price: 200 },
-              { name: "Egg Schezwan Fried Rice", price: 220 },
-              { name: "Chicken Schezwan Fried Rice", price: 240 },
-              { name: "Egg Noodles", price: 180 },
-              { name: "Chicken Noodles", price: 200 },
-              { name: "Egg Schezwan Noodles", price: 220 },
-              { name: "Chicken Schezwan Noodles", price: 240 }
+              { id: "n20", name: "Egg Fried Rice", price: 180 },
+              { id: "n21", name: "Chicken Fried Rice", price: 200 },
+              { id: "n22", name: "Egg Schezwan Fried Rice", price: 220 },
+              { id: "n23", name: "Chicken Schezwan Fried Rice", price: 240 },
+              { id: "n24", name: "Egg Noodles", price: 180 },
+              { id: "n25", name: "Chicken Noodles", price: 200 },
+              { id: "n26", name: "Egg Schezwan Noodles", price: 220 },
+              { id: "n27", name: "Chicken Schezwan Noodles", price: 240 }
             ]
           },
           {
             title: "Non-Veg Snacks",
             items: [
-              { name: "Chicken Nuggets", price: 99 }
+              { id: "n28", name: "Chicken Nuggets", price: 99 }
             ]
           }
         ]
       }
     ];
 
+    const itemLookup = {};
+    MENU_DATA.forEach(g => g.categories.forEach(c => c.items.forEach(i => { itemLookup[i.id] = i; })));
+
+    let cart = {};
     let activeFilter = "all";
     let searchQuery = "";
 
     const container = document.getElementById("menuContainer");
     const emptyState = document.getElementById("emptyState");
+    const cartBar = document.getElementById("cartBar");
+    const cartModal = document.getElementById("cartModal");
+    const tableInput = document.getElementById("tableInput");
+    const tableBadge = document.getElementById("tableBadge");
+
+    // Auto-detect ?table=... from QR URL (e.g., ?table=Table-2 or ?table=Turf-A)
+    const params = new URLSearchParams(window.location.search);
+    const urlTable = params.get("table") || params.get("spot");
+    if (urlTable) {
+      const cleanTable = urlTable.replace(/[-_]+/g, " ").trim();
+      tableInput.value = cleanTable;
+      tableBadge.textContent = `📍 ${cleanTable}`;
+      tableBadge.style.display = "inline-block";
+    }
+
+    function setSpot(label) {
+      tableInput.value = label;
+    }
+
+    function updateQty(id, delta) {
+      if (delta > 0 && itemLookup[id] && itemLookup[id].available === false) return;
+
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      renderMenu();
+      renderCart();
+    }
 
     function renderMenu() {
       container.innerHTML = "";
@@ -444,13 +807,15 @@
 
       MENU_DATA.forEach(group => {
         if (activeFilter !== "all" && group.type !== activeFilter) return;
+        if (group.hidden) return;
 
         const groupWrapper = document.createElement("section");
         groupWrapper.className = "section-group";
-
         let groupHasItems = false;
 
         group.categories.forEach(cat => {
+          if (cat.hidden) return;
+
           const filteredItems = cat.items.filter(item =>
             item.name.toLowerCase().includes(searchQuery) ||
             cat.title.toLowerCase().includes(searchQuery)
@@ -476,14 +841,29 @@
 
           filteredItems.forEach(item => {
             totalVisibleItems++;
+            const qty = cart[item.id] || 0;
             const row = document.createElement("div");
             row.className = "menu-item";
+
+            const controlHtml = item.available === false
+              ? `<button class="add-btn" disabled>Sold Out</button>`
+              : qty === 0
+                ? `<button class="add-btn" onclick="updateQty('${item.id}', 1)">+ ADD</button>`
+                : `<div class="qty-box">
+                     <button class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
+                     <span class="qty-count">${qty}</span>
+                     <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+                   </div>`;
+
             row.innerHTML = `
-              <div class="item-left">
-                <span class="mark ${group.type}" aria-label="${group.type === 'veg' ? 'Vegetarian' : 'Non-vegetarian'}"></span>
-                <span class="item-name">${item.name}</span>
+              <div class="item-info">
+                <span class="mark ${group.type}"></span>
+                <div>
+                  <span class="item-name">${item.name}</span>
+                  <span class="item-price">₹${item.price}</span>
+                </div>
               </div>
-              <span class="item-price">₹${item.price}</span>
+              ${controlHtml}
             `;
             card.appendChild(row);
           });
@@ -491,12 +871,53 @@
           groupWrapper.appendChild(card);
         });
 
-        if (groupHasItems) {
-          container.appendChild(groupWrapper);
-        }
+        if (groupHasItems) container.appendChild(groupWrapper);
       });
 
       emptyState.style.display = totalVisibleItems === 0 ? "block" : "none";
+    }
+
+    function renderCart() {
+      const ids = Object.keys(cart);
+      let totalCount = 0;
+      let totalPrice = 0;
+
+      const listEl = document.getElementById("cartItemsList");
+      listEl.innerHTML = "";
+
+      ids.forEach(id => {
+        const item = itemLookup[id];
+        const qty = cart[id];
+        const sub = item.price * qty;
+        totalCount += qty;
+        totalPrice += sub;
+
+        const row = document.createElement("div");
+        row.className = "cart-row";
+        row.innerHTML = `
+          <div>
+            <div class="cart-row-name">${item.name}</div>
+            <div class="cart-row-sub">₹${item.price} × ${qty} = ₹${sub}</div>
+          </div>
+          <div class="qty-box">
+            <button class="qty-btn" onclick="updateQty('${id}', -1)">−</button>
+            <span class="qty-count">${qty}</span>
+            <button class="qty-btn" onclick="updateQty('${id}', 1)">+</button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+
+      document.getElementById("cartBarCount").textContent = `${totalCount} ${totalCount === 1 ? "Item" : "Items"}`;
+      document.getElementById("cartBarTotal").textContent = `₹${totalPrice}`;
+      document.getElementById("modalTotal").textContent = `₹${totalPrice}`;
+
+      if (totalCount > 0) {
+        cartBar.classList.add("visible");
+      } else {
+        cartBar.classList.remove("visible");
+        cartModal.classList.remove("open");
+      }
     }
 
     document.querySelectorAll(".pill").forEach(btn => {
@@ -511,6 +932,41 @@
     document.getElementById("searchInput").addEventListener("input", e => {
       searchQuery = e.target.value.trim().toLowerCase();
       renderMenu();
+    });
+
+    cartBar.addEventListener("click", () => cartModal.classList.add("open"));
+    document.getElementById("closeModalBtn").addEventListener("click", () => cartModal.classList.remove("open"));
+    cartModal.addEventListener("click", e => { if (e.target === cartModal) cartModal.classList.remove("open"); });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      cart = {};
+      renderMenu();
+      renderCart();
+    });
+
+    document.getElementById("whatsappOrderBtn").addEventListener("click", () => {
+      const ids = Object.keys(cart);
+      if (ids.length === 0) return;
+
+      const table = tableInput.value.trim() || "Not specified";
+      const note = document.getElementById("noteInput").value.trim();
+
+      let lines = ["*New Order — N&N Turf View Café*", `Table / Location: *${table}*`, ""];
+      let grandTotal = 0;
+
+      ids.forEach((id, idx) => {
+        const item = itemLookup[id];
+        const qty = cart[id];
+        const sub = item.price * qty;
+        grandTotal += sub;
+        lines.push(`${idx + 1}. ${item.name} × ${qty} — ₹${sub}`);
+      });
+
+      lines.push("", `*Total: ₹${grandTotal}*`);
+      if (note) lines.push(`Note: ${note}`);
+
+      const url = `https://wa.me{CAFE_WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
     });
 
     renderMenu();
