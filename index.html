@@ -965,7 +965,7 @@
       lines.push("", `*Total: ₹${grandTotal}*`);
       if (note) lines.push(`Note: ${note}`);
 
-      const url = `https://wa.me/message/3DMYT7K4D6DDB1?text=${encodeURIComponent(lines.join("\n"))}`;
+      const url = `https://wa.me/${CAFE_WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(url, "_blank");
     });
 
