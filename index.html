@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>N&N Turf View Café — Menu &amp; Order</title>
-  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #faf9f5;
@@ -115,15 +115,19 @@
       width: 100%;
       padding: 10px 14px;
       border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: #fff;
+      border: 1.5px solid #d6d3d1;
+      background: linear-gradient(white, white) padding-box,
+                  linear-gradient(90deg, #15803d, #f59e0b, #dc2626) border-box;
+      border: 1.5px solid transparent;
       font-family: inherit;
       font-size: 0.95rem;
       color: var(--text);
       outline: none;
     }
 
-    .search-box:focus { border-color: var(--brand); }
+    .search-box:focus {
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+    }
 
     .filter-row {
       display: flex;
@@ -134,7 +138,7 @@
     .filter-row::-webkit-scrollbar { display: none; }
 
     .pill {
-      border: 1.5px solid var(--border);
+      border: 1.5px solid #d6d3d1;
       background: #fff;
       color: var(--text);
       font-family: inherit;
@@ -147,12 +151,14 @@
       align-items: center;
       gap: 6px;
       white-space: nowrap;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
-    .pill.active[data-filter="all"] { background: var(--text); color: #fff; border-color: var(--text); }
-    .pill.active[data-filter="veg"] { background: var(--veg); color: #fff; border-color: var(--veg); }
-    .pill.active[data-filter="nonveg"] { background: var(--nonveg); color: #fff; border-color: var(--nonveg); }
-    .pill.active[data-filter="beverages"] { background: var(--bev); color: #fff; border-color: var(--bev); }
+    .pill:active { transform: scale(0.96); }
+    .pill.active[data-filter="all"] { background: linear-gradient(135deg, #14532d, #16a34a); color: #fff; border-color: #15803d; box-shadow: 0 4px 12px rgba(21, 128, 61, 0.18); }
+    .pill.active[data-filter="veg"] { background: linear-gradient(135deg, #15803d, #22c55e); color: #fff; border-color: #15803d; box-shadow: 0 4px 12px rgba(21, 128, 61, 0.2); }
+    .pill.active[data-filter="nonveg"] { background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff; border-color: #b91c1c; box-shadow: 0 4px 12px rgba(185, 28, 28, 0.2); }
+    .pill.active[data-filter="beverages"] { background: linear-gradient(135deg, #d97706, #fbbf24); color: #fff; border-color: #d97706; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2); }
 
     .mark {
       width: 14px;
@@ -199,19 +205,19 @@
     }
 
     .group-banner.veg {
-      background: var(--veg-bg);
+      background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
       color: var(--veg);
       border-left: 5px solid var(--veg);
     }
 
     .group-banner.nonveg {
-      background: var(--nonveg-bg);
+      background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
       color: var(--nonveg);
       border-left: 5px solid var(--nonveg);
     }
 
     .group-banner.beverages {
-      background: var(--bev-bg);
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
       color: var(--bev);
       border-left: 5px solid var(--bev);
     }
@@ -222,8 +228,26 @@
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 4px 14px rgba(28, 25, 23, 0.055);
+      overflow: hidden;
+      position: relative;
     }
+
+    .category-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--border);
+    }
+    .category-card.veg-card { background: linear-gradient(145deg, #fff 70%, #f0fdf4 100%); }
+    .category-card.veg-card::before { background: linear-gradient(#22c55e, #15803d); }
+    .category-card.nonveg-card { background: linear-gradient(145deg, #fff 70%, #fff1f2 100%); }
+    .category-card.nonveg-card::before { background: linear-gradient(#ef4444, #b91c1c); }
+    .category-card.beverages-card { background: linear-gradient(145deg, #fff 70%, #fffbeb 100%); }
+    .category-card.beverages-card::before { background: linear-gradient(#fbbf24, #d97706); }
 
     .category-title {
       font-family: 'Outfit', sans-serif;
@@ -235,6 +259,10 @@
       margin-bottom: 6px;
       border-bottom: 1px dashed var(--border);
     }
+
+    .veg-title { border-bottom-color: #bbf7d0; }
+    .nonveg-title { border-bottom-color: #fecaca; }
+    .beverages-title { border-bottom-color: #fde68a; }
 
     .veg-title { color: var(--veg); }
     .nonveg-title { color: var(--nonveg); }
@@ -249,6 +277,15 @@
       border-bottom: 1px solid #f5f5f4;
     }
     .menu-item:last-child { border-bottom: none; padding-bottom: 2px; }
+    .menu-item {
+      border-radius: 10px;
+      padding-inline: 6px;
+      transition: background 0.12s ease, transform 0.12s ease;
+    }
+    .menu-item:hover {
+      background: rgba(250, 250, 249, 0.82);
+      transform: translateX(2px);
+    }
 
     .item-info {
       display: flex;
@@ -293,6 +330,14 @@
       cursor: not-allowed;
       opacity: 0.85;
     }
+
+    .veg-card .add-btn { color: var(--veg); border-color: #22c55e; }
+    .veg-card .qty-box { background: linear-gradient(135deg, #15803d, #22c55e); }
+    .nonveg-card .add-btn { color: var(--nonveg); border-color: #ef4444; }
+    .nonveg-card .qty-box { background: linear-gradient(135deg, #b91c1c, #ef4444); }
+    .beverages-card .add-btn { color: var(--bev); border-color: #f59e0b; }
+    .beverages-card .qty-box { background: linear-gradient(135deg, #d97706, #fbbf24); color: #3f2e12; }
+    .beverages-card .qty-btn { color: #3f2e12; }
 
     .qty-box {
       display: inline-flex;
@@ -706,7 +751,7 @@
             title: "Chicken Starters",
             items: [
               { id: "n4", name: "Chicken Lollipop", price: 200 },
-              { id: "n5", name: "Chicken Mayo", price: 200 },
+              { id: "n5", name: "Chicken Manchurian", price: 200 },
               { id: "n6", name: "Chicken 65", price: 210 },
               { id: "n7", name: "Chicken Majestic", price: 230 },
               { id: "n8", name: "Chilli Chicken", price: 230 },
@@ -832,7 +877,7 @@
           }
 
           const card = document.createElement("div");
-          card.className = "category-card";
+          card.className = `category-card ${group.type}-card`;
 
           const title = document.createElement("h2");
           title.className = `category-title ${group.type}-title`;
